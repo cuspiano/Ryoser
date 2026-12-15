@@ -1,0 +1,101 @@
+-- Ryoser configuration (Lua).   Reload with  M-x → reload-config
+-- Everything here is optional. Lines starting with -- are comments.
+-- Docs: Lua subset — tables, functions, if/while/for, string/table/math, os.getenv. No io/require.
+
+------------------------------------------------------------------------
+-- Behaviour and layout
+------------------------------------------------------------------------
+-- ryoser.opt.engine          = "reader"      -- reader | carbonyl | browsh
+-- ryoser.opt.focus           = true          -- main content only (hides nav/footer)
+-- ryoser.opt.budget_kb       = 256           -- max data per page
+-- ryoser.opt.session_mb      = 0             -- warn past N MB per session (0 = off)
+-- ryoser.opt.downloads_dir   = os.getenv("HOME") .. "/Downloads/ryoser"
+-- ryoser.opt.accept_language = "fa,en;q=0.8"
+-- ryoser.opt.cookies         = "persistent"  -- persistent | session | off
+-- ryoser.opt.restore_session = "lazy"        -- lazy | off
+
+-- Look:
+-- ryoser.opt.content_width   = 80            -- narrower text column
+-- ryoser.opt.margin          = 4
+-- ryoser.opt.logo            = "力 RYOSER"
+-- ryoser.opt.tab_title_width = 20
+-- ryoser.opt.show_badges     = true
+-- ryoser.opt.status_hints    = false
+-- ryoser.opt.reader_css      = true          -- adapt CSS colours, typography and bordered panels
+-- ryoser.opt.adblock         = true          -- built-in offline ad / tracker filtering
+-- ryoser.opt.tab_layout      = "horizontal" -- horizontal | vertical
+-- ryoser.opt.tab_sidebar_width = 24          -- 14..48 columns when tabs are vertical
+
+------------------------------------------------------------------------
+-- Theme.  Presets: ryoku (default) | night | paper | mono
+-- Colours: 0-255, "#rrggbb", or a name ("red", "bright_blue", "default").
+-- Styles: text bold accent link code dim active match good bad hint field
+--         bar bar_dim bar_accent tab tab_badge tab_active tab_badge_active tab_alert
+--         omni omni_dim omni_accent omni_good status status_msg status_accent
+--         pop pop_dim pop_sel pop_head
+--         site_text site_heading site_link site_code site_muted site_panel site_border
+------------------------------------------------------------------------
+-- ryoser.theme.preset = "night"
+-- ryoser.theme.truecolor = false              -- true: exact #rrggbb on 24-bit terminals
+-- ryoser.theme.accent     = { fg = "#e0643c", bold = true }
+-- ryoser.theme.tab_active = { fg = 234, bg = "#e0643c", bold = true }
+-- ryoser.theme.link       = { fg = "cyan", underline = true }
+
+------------------------------------------------------------------------
+-- Search shortcuts: type  "w cats"  in the address bar.
+------------------------------------------------------------------------
+-- ryoser.search.default = "https://html.duckduckgo.com/html/?q=%s"
+-- ryoser.search.engines.w  = "https://en.wikipedia.org/w/index.php?search=%s"
+-- ryoser.search.engines.fa = "https://fa.wikipedia.org/w/index.php?search=%s"
+
+------------------------------------------------------------------------
+-- RSS / Atom feeds. M-f opens the inbox; M-x feed-add subscribes interactively.
+------------------------------------------------------------------------
+-- ryoser.rss.auto_discover = true
+-- ryoser.rss.feeds = {
+--   "https://example.com/feed.xml",
+--   "https://example.org/atom.xml",
+-- }
+
+------------------------------------------------------------------------
+-- Keys.  Global chords work in every tab; reader keys only in reader tabs.
+-- Commands are listed by  M-x  (the palette).
+------------------------------------------------------------------------
+-- ryoser.bind("M-g", "open")
+-- ryoser.unbind("M-e")
+-- ryoser.bind_reader("x", "close-tab")
+-- ryoser.bind_reader("J", "page-down")
+
+-- Your own commands (shown in the palette) and key targets can be Lua functions:
+-- ryoser.command("wiki-fa", "Search Persian Wikipedia", function()
+--   ryoser.prompt("fa.wikipedia", "", function(text)
+--     ryoser.open("https://fa.wikipedia.org/w/index.php?search=" .. ryoser.urlencode(text))
+--   end)
+-- end)
+-- ryoser.bind("M-k", "wiki-fa")
+
+------------------------------------------------------------------------
+-- AI assistant: ask about the page you are reading.  M-i = ask, M-I = summarize
+-- provider: "anthropic" or "openai" (any OpenAI-compatible API: OpenAI, OpenRouter, Ollama, ...)
+-- Keep the key out of this file if you share it: use an environment variable.
+------------------------------------------------------------------------
+-- ryoser.ai.provider  = "anthropic"
+-- ryoser.ai.api_key   = os.getenv("ANTHROPIC_API_KEY")
+-- ryoser.ai.model     = "claude-sonnet-5-5"
+-- ryoser.ai.language  = "fa"                  -- answer in this language (empty = same as the question)
+-- ryoser.ai.max_chars = 12000                 -- page text sent per question (saves data and tokens)
+-- ryoser.ai.max_tokens = 1024
+-- -- OpenAI-compatible example:
+-- -- ryoser.ai.provider = "openai"
+-- -- ryoser.ai.base_url = "https://api.openai.com/v1"
+-- -- ryoser.ai.api_key  = os.getenv("OPENAI_API_KEY")
+-- -- ryoser.ai.model    = "your-model-name"
+
+------------------------------------------------------------------------
+-- Google (Gmail / Drive / Calendar, read-only) through OAuth — not the google.com login page.
+-- Create an OAuth client of type "Desktop app" at console.cloud.google.com → APIs & Services → Credentials,
+-- enable the Gmail, Drive and Calendar APIs, then:
+------------------------------------------------------------------------
+-- ryoser.google.client_id     = os.getenv("GOOGLE_CLIENT_ID")
+-- ryoser.google.client_secret = os.getenv("GOOGLE_CLIENT_SECRET")
+-- ryoser.google.scopes = { "gmail", "drive", "calendar" }   -- which services to ask for

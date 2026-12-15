@@ -1,0 +1,14 @@
+#!/usr/bin/env python3
+"""Launcher: finds the installed ryoser package (or the one next to this script) and runs it."""
+import os
+import sys
+
+here = os.path.dirname(os.path.realpath(__file__))
+data = os.environ.get("XDG_DATA_HOME", os.path.expanduser("~/.local/share"))
+for candidate in (os.path.join(data, "ryoser", "lib"), os.path.dirname(here)):
+    if os.path.isdir(os.path.join(candidate, "ryoser")):
+        sys.path.insert(0, candidate)
+        break
+from ryoser.cli import main
+
+raise SystemExit(main())
