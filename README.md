@@ -2,7 +2,7 @@
 
 **A keyboard-first terminal browser with a low-data reader, a CSS-aware page view, and an integrated AI assistant.**
 
-[![Version](https://img.shields.io/badge/version-0.9.0-5965e0.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.9.1-5965e0.svg)](CHANGELOG.md)
 [![Python](https://img.shields.io/badge/python-3.9%2B-3776ab.svg?logo=python&logoColor=white)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-2ea44f.svg)](LICENSE)
 
@@ -10,7 +10,7 @@ Ryoser is a terminal-based web browser built around a simple idea: **make the us
 
 Ryoser is an independent project. It is not a fork of, or affiliated with, Carbonyl, Browsh, or the services that can be configured as AI providers.
 
-> **Current release: 0.9.0 — pre-1.0 merge release.** This version combines the 0.7 browser and terminal UI with the CSS Reader, SQLite feed storage, migration fixes, and streaming AI work from the 0.8 development line. See [CHANGELOG.md](CHANGELOG.md) and [UPGRADE.md](UPGRADE.md) before upgrading an existing installation.
+> **Current release: 0.9.1 — pre-1.0 merge release.** This version combines the 0.7 browser and terminal UI with the CSS Reader, SQLite feed storage, migration fixes, and streaming AI work from the 0.8 development line. See [CHANGELOG.md](CHANGELOG.md) and [UPGRADE.md](UPGRADE.md) before upgrading an existing installation.
 
 ## Contents
 
@@ -171,7 +171,7 @@ Optional components:
 Replace `YOUR_USERNAME` with the owner of your GitHub repository:
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/ryoser.git
+git clone https://github.com/cuspiano/Ryoser.git
 cd ryoser
 ./install.sh
 ```
