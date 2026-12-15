@@ -1,0 +1,18 @@
+RYOSER SCREENSHOT ASSETS
+========================
+
+1. Extract this archive into the root of your local Ryoser repository.
+   It adds the docs/images/ directory and its PNG screenshots.
+
+2. Open README-SCREENSHOTS.md and copy the section you want into README.md.
+   The image paths are relative to the repository root, so keep docs/images/.
+
+3. Preview README.md on GitHub or locally before committing.
+
+4. Commit the additions:
+
+   git add docs/images README.md
+   git commit -m "docs: add Ryoser screenshots"
+   git push
+
+The screenshots are PNG files for broad Markdown compatibility.
